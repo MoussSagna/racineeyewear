@@ -1,7 +1,7 @@
 import pressClipping from '../assets/images/actualites/presse-carine-beyssac-lance-racine.jpg'
-import radioPortrait from '../assets/images/actualites/racine-ici-saint-etienne-loire.jpg'
+import radioStudio from '../assets/images/actualites/racine-ici-saint-etienne-loire-studio.jpg'
 import artinovPoster from '../assets/images/actualites/racine-artinov-poster.jpg'
-import workshopPortrait from '../assets/images/contact/atelier-carine.jpg'
+import tl7Workshop from '../assets/images/actualites/racine-tl7-atelier.jpg'
 import artinovFilm from '../assets/video/racine-artinov.mp4'
 import type { SocialId } from './contact'
 
@@ -41,6 +41,11 @@ export type ArticleImage = {
   publication?: string
   /** `press` : coupure de journal, montrée entière comme une archive. */
   kind: 'press' | 'photo'
+  /**
+   * Point d'intérêt (`object-position`) quand la photo est recadrée, à la une
+   * par exemple : `50% 38%` garde un visage placé haut dans le cadre.
+   */
+  focus?: string
 }
 
 export type ArticleVideo = {
@@ -105,12 +110,14 @@ export type Article = {
 }
 
 /**
- * Pour publier un article : ajouter une entrée ici. La page Actualités met le
- * plus récent à la une et liste les autres ; `/actualites/<slug>` en découle.
+ * Pour publier un article : ajouter une entrée ici. La page Actualités met les
+ * deux plus récents à la une et liste les autres ; `/actualites/<slug>` en
+ * découle. Un passage média (`coverage`) affiche ses liens dès la une.
  */
 const allArticles: Article[] = [
   {
-    // Informations vérifiées sur tl7.fr (article du 30 octobre 2026).
+    // Titre fourni par Carine. Titre, date et auteur de l'article vérifiés sur
+    // tl7.fr. Pas de résumé du reportage : l'introduction s'en tient au fait.
     slug: 'racine-sur-tl7',
     category: 'television',
     date: '2026-10-30',
@@ -118,28 +125,27 @@ const allArticles: Article[] = [
     year: '2026',
     title: 'RACINE sur TL7, la chaîne TV locale de Saint-Etienne',
     excerpt:
-      'TL7 met en lumière RACINE et Carine Beyssac, récompensée par le prix Artinov pour ses lunettes pensées pour la diversité des morphologies.',
+      'RACINE a fait l’objet d’un reportage sur TL7, la chaîne de télévision locale de Saint-Étienne.',
     seoDescription:
-      'RACINE sur TL7 : la chaîne de télévision locale de Saint-Étienne présente Carine Beyssac et ses lunettes pensées pour la diversité des morphologies.',
+      'RACINE a fait l’objet d’un reportage sur TL7, la chaîne de télévision locale de Saint-Étienne : l’article et les vidéos de la chaîne.',
     image: {
-      src: workshopPortrait,
-      alt: 'Carine Beyssac, créatrice de RACINE, souriante, lunettes sur le nez, assise dans son atelier devant son établi',
-      width: 1560,
-      height: 1900,
+      // Photo fournie par Carine (`assets/MODIF SITE/TL7.jpeg`).
+      src: tl7Workshop,
+      alt: 'Carine Beyssac, créatrice de RACINE, souriante, lunettes sur le nez, à son établi dans son atelier, entourée d’une machine de fabrication, d’un ordinateur affichant le dessin d’une monture, d’un présentoir de lunettes et du trophée ARTINOV',
+      width: 1146,
+      height: 845,
       kind: 'photo',
+      // Recadrée en 5:4 à la une : Carine et le trophée restent dans le cadre.
+      focus: '35% 50%',
     },
     intro:
-      'TL7, la chaîne de télévision locale de Saint-Étienne, met en lumière RACINE et Carine Beyssac, lauréate du prix Artinov dans la catégorie « Innovation de savoir-faire ».',
-    body: [
-      'Au programme : des montures pensées pour valoriser la diversité morphologique des visages, et leur fabrication à l’atelier de Saint-Bonnet-le-Château.',
-      'L’article est à lire sur le site de TL7, et le reportage à retrouver sur les réseaux sociaux de la chaîne.',
-    ],
+      'RACINE a fait l’objet d’un reportage sur TL7, la chaîne de télévision locale de Saint-Étienne.',
     sections: [],
     coverage: {
       media: 'TL7',
       title: 'Le reportage',
       facts: [
-        { label: 'Média', value: 'TL7, Télévision Loire 7' },
+        { label: 'Média', value: 'TL7, la chaîne TV locale de Saint-Étienne' },
         {
           label: 'Article',
           value:
@@ -182,15 +188,18 @@ const allArticles: Article[] = [
     dateLabel: '15 octobre 2026',
     year: '2026',
     title: 'RACINE à l’honneur sur ICI Saint-Étienne Loire',
+    subtitle:
+      'Ici ça marche — « Une épicerie solidaire pour les étudiants et des lunettes repensées pour toutes les morphologies »',
     excerpt:
       'RACINE à l’honneur sur ici Saint-Etienne Loire dans l’émission Ici ça marche, qui met en lumière les projets et initiatives du département.',
     seoDescription:
       'RACINE à l’honneur sur ICI Saint-Étienne Loire dans l’émission Ici ça marche, qui met en lumière les projets et initiatives du département.',
     image: {
-      src: radioPortrait,
-      alt: 'Carine Beyssac souriante à son bureau, lunettes RACINE sur le nez, entourée d’une machine de fabrication, d’un ordinateur affichant le dessin d’une monture, d’un présentoir de lunettes et du trophée ARTINOV',
-      width: 1146,
-      height: 845,
+      // Version optimisée de `assets/MODIF SITE/radio.jpeg`, recadrée sans le sol.
+      src: radioStudio,
+      alt: 'Carine Beyssac, créatrice de RACINE, souriante et lunettes sur le nez, assise au micro dans le studio d’ICI Saint-Étienne Loire, devant un mur aux logos « ici »',
+      width: 1800,
+      height: 1440,
       kind: 'photo',
     },
     intro:

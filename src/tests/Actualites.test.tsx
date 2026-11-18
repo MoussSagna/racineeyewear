@@ -19,6 +19,19 @@ const tl7Path = '/actualites/racine-sur-tl7'
 const tl7Title = 'RACINE sur TL7, la chaîne TV locale de Saint-Etienne'
 const radioPath = '/actualites/racine-sur-ici-saint-etienne-loire'
 const radioTitle = 'RACINE à l’honneur sur ICI Saint-Étienne Loire'
+const radioText =
+  'RACINE à l’honneur sur ici Saint-Etienne Loire dans l’émission Ici ça marche, qui met en lumière les projets et initiatives du département.'
+const radioListenUrl =
+  'https://www.ici.fr/emissions/l-eco-d-ici/saint-etienne-loire?page=2'
+const tl7Links = [
+  [
+    'Lire l’article',
+    'https://www.tl7.fr/actualites-loire/actualite/actualite_1/saint-bonnet-le-chateau-elle-recoit-un-prix-pour-ses-lunettes-plus-inclusive_15297.html',
+  ],
+  ['Voir sur Facebook', 'https://www.facebook.com/share/v/1JDFvvr87d/'],
+  ['Voir sur TikTok', 'https://vm.tiktok.com/ZGdXUqrke/'],
+  ['Voir sur Instagram', 'https://www.instagram.com/reel/DfIIUtXg3J7/'],
+] as const
 
 function expectExternal(link: HTMLElement, href: string) {
   expect(link).toHaveAttribute('href', href)
@@ -79,46 +92,78 @@ describe('Actualités', () => {
     ])
   })
 
-  it('met à la une le passage sur TL7', () => {
+  it('met à la une les deux passages médias, TL7 puis la radio', () => {
     renderRoute('/actualites')
 
-    const feature = screen.getByRole('region', { name: tl7Title })
-    expect(within(feature).getByText('Télévision')).toBeInTheDocument()
-    expect(within(feature).getByText('TL7')).toBeInTheDocument()
-    expect(within(feature).getByText('30 octobre 2026')).toHaveAttribute(
+    const feature = screen.getByRole('region', { name: 'À la une' })
+    const stories = within(feature).getAllByRole('article')
+    expect(stories).toHaveLength(2)
+
+    const tl7 = within(stories[0])
+    expect(stories[0]).toHaveAccessibleName(tl7Title)
+    expect(
+      tl7.getByRole('heading', { level: 3, name: tl7Title }),
+    ).toBeInTheDocument()
+    expect(tl7.getByText('Télévision')).toBeInTheDocument()
+    expect(tl7.getByText('TL7')).toBeInTheDocument()
+    expect(tl7.getByText('30 octobre 2026')).toHaveAttribute(
       'datetime',
       '2026-10-30',
     )
     expect(
-      within(feature).getByRole('img', { name: /dans son atelier/i }),
+      tl7.getByRole('img', { name: /dans son atelier/i }),
     ).toBeInTheDocument()
     expect(
-      within(feature).getByText('Découvrir le reportage'),
+      tl7.getByText(
+        'RACINE a fait l’objet d’un reportage sur TL7, la chaîne de télévision locale de Saint-Étienne.',
+      ),
     ).toBeInTheDocument()
+    expect(tl7.getByRole('link', { name: tl7Title })).toHaveAttribute(
+      'href',
+      tl7Path,
+    )
+    for (const [name, href] of tl7Links) {
+      expectExternal(
+        tl7.getByRole('link', { name: `${name} (nouvel onglet)` }),
+        href,
+      )
+    }
+    expect(tl7.getAllByRole('link')).toHaveLength(5)
 
-    const links = within(feature).getAllByRole('link')
-    expect(links).toHaveLength(1)
-    expect(links[0]).toHaveAttribute('href', tl7Path)
-  })
-
-  it('liste la radio, la presse et l’interview à la suite', () => {
-    renderRoute('/actualites')
-
-    const list = screen.getByRole('region', { name: 'Toutes les actualités' })
-    const cards = within(list).getAllByRole('article')
-    expect(cards).toHaveLength(3)
-
-    const radio = within(cards[0])
+    const radio = within(stories[1])
+    expect(stories[1]).toHaveAccessibleName(radioTitle)
     expect(radio.getByText('Radio')).toBeInTheDocument()
     expect(radio.getByText('ICI Saint-Étienne Loire')).toBeInTheDocument()
-    expect(radio.getByText('15 octobre 2026')).toBeInTheDocument()
-    expect(radio.getByText('Découvrir l’émission')).toBeInTheDocument()
+    expect(radio.getByText('15 octobre 2026')).toHaveAttribute(
+      'datetime',
+      '2026-10-15',
+    )
+    expect(
+      radio.getByRole('img', { name: /studio d’ICI Saint-Étienne Loire/ }),
+    ).toBeInTheDocument()
+    expect(
+      radio.getByText(/une épicerie solidaire pour les étudiants/i),
+    ).toBeInTheDocument()
+    expect(radio.getByText(radioText)).toBeInTheDocument()
     expect(radio.getByRole('link', { name: radioTitle })).toHaveAttribute(
       'href',
       radioPath,
     )
+    expectExternal(
+      radio.getByRole('link', { name: 'Écouter l’émission (nouvel onglet)' }),
+      radioListenUrl,
+    )
+    expect(radio.getAllByRole('link')).toHaveLength(2)
+  })
 
-    const press = within(cards[1])
+  it('liste la presse et l’interview à la suite', () => {
+    renderRoute('/actualites')
+
+    const list = screen.getByRole('region', { name: 'Toutes les actualités' })
+    const cards = within(list).getAllByRole('article')
+    expect(cards).toHaveLength(2)
+
+    const press = within(cards[0])
     expect(press.getByText('Presse')).toBeInTheDocument()
     expect(press.getByText('Octobre 2026')).toHaveAttribute(
       'datetime',
@@ -129,9 +174,9 @@ describe('Actualités', () => {
       articlePath,
     )
 
-    const interview = within(cards[2])
+    const interview = within(cards[1])
     expect(interview.getByText('Interview')).toBeInTheDocument()
-    expect(cards[2].querySelector('time')).toBeNull()
+    expect(cards[1].querySelector('time')).toBeNull()
     expect(
       interview.getByRole('img', { name: /carine beyssac/i }),
     ).toBeInTheDocument()
@@ -142,6 +187,22 @@ describe('Actualités', () => {
     expect(
       interview.getByRole('link', { name: interviewTitle }),
     ).toHaveAttribute('href', interviewPath)
+  })
+
+  it('garde une hiérarchie de titres : h1, sections en h2, actualités en h3', () => {
+    renderRoute('/actualites')
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(
+      screen
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual(['À la une', 'Toutes les actualités'])
+    expect(
+      screen
+        .getAllByRole('heading', { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual([tl7Title, radioTitle, articleTitle, interviewTitle])
   })
 
   it('mène à l’interview depuis sa carte, puis revient aux Actualités', async () => {
@@ -186,7 +247,9 @@ describe('Passages dans les médias', () => {
     const article = screen.getByRole('article', { name: radioTitle })
     expect(within(article).getByText('Radio')).toBeInTheDocument()
     expect(
-      within(article).getByRole('img', { name: /trophée ARTINOV/i }),
+      within(article).getByRole('img', {
+        name: /studio d’ICI Saint-Étienne Loire/,
+      }),
     ).toBeInTheDocument()
     expect(
       within(article).getAllByText(/dans l’émission Ici ça marche/i).length,
@@ -202,10 +265,7 @@ describe('Passages dans les médias', () => {
     const links = within(coverage).getAllByRole('link')
     expect(links).toHaveLength(1)
     expect(links[0]).toHaveAccessibleName('Écouter l’émission (nouvel onglet)')
-    expectExternal(
-      links[0],
-      'https://www.ici.fr/emissions/l-eco-d-ici/saint-etienne-loire?page=2',
-    )
+    expectExternal(links[0], radioListenUrl)
     expect(document.title).toBe(`${radioTitle} — RACINE`)
   })
 
@@ -214,20 +274,20 @@ describe('Passages dans les médias', () => {
 
     const article = screen.getByRole('article', { name: tl7Title })
     expect(within(article).getByText('Télévision')).toBeInTheDocument()
-    expect(within(article).getByText(/prix Artinov/)).toBeInTheDocument()
+    // L'introduction s'en tient au fait : pas de résumé du reportage.
+    expect(
+      Array.from(article.querySelectorAll('.article-intro p')).map(
+        (paragraph) => paragraph.textContent,
+      ),
+    ).toEqual([
+      'RACINE a fait l’objet d’un reportage sur TL7, la chaîne de télévision locale de Saint-Étienne.',
+    ])
 
     const coverage = within(article).getByRole('region', {
       name: 'Le reportage',
     })
-    for (const [name, href] of [
-      [
-        'Lire l’article',
-        'https://www.tl7.fr/actualites-loire/actualite/actualite_1/saint-bonnet-le-chateau-elle-recoit-un-prix-pour-ses-lunettes-plus-inclusive_15297.html',
-      ],
-      ['Voir sur Facebook', 'https://www.facebook.com/share/v/1JDFvvr87d/'],
-      ['Voir sur TikTok', 'https://vm.tiktok.com/ZGdXUqrke/'],
-      ['Voir sur Instagram', 'https://www.instagram.com/reel/DfIIUtXg3J7/'],
-    ]) {
+    expect(within(coverage).getByText('30 octobre 2026')).toBeInTheDocument()
+    for (const [name, href] of tl7Links) {
       expectExternal(
         within(coverage).getByRole('link', { name: `${name} (nouvel onglet)` }),
         href,

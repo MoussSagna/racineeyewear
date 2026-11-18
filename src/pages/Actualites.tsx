@@ -5,8 +5,12 @@ import { articles } from '../data/articles'
 import { usePageDescription } from '../lib/usePageDescription'
 import '../styles/news.css'
 
+/** Nombre d'articles à la une : les plus récents, en grand format. */
+const FEATURED_COUNT = 2
+
 export function Actualites() {
-  const [featured, ...others] = articles
+  const featured = articles.slice(0, FEATURED_COUNT)
+  const others = articles.slice(FEATURED_COUNT)
   usePageDescription(
     'Découvrez les actualités, rencontres, collaborations et histoires qui font vivre RACINE.',
   )
@@ -15,7 +19,7 @@ export function Actualites() {
     <div className="news-page">
       <title>Actualités — RACINE</title>
       <NewsHero />
-      {featured && <NewsFeature article={featured} />}
+      <NewsFeature articles={featured} />
       <NewsList articles={others} />
     </div>
   )
