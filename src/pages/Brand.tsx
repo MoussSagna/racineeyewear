@@ -11,7 +11,6 @@ import '../styles/brand.css'
 export function Brand() {
   return (
     <div className="brand-page">
-      <title>La marque — RACINE EYEWEAR</title>
       <BrandHero />
       <BrandOrigins />
       <BrandJourney />

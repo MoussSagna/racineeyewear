@@ -1,23 +1,21 @@
 import { ArrowLeft } from 'lucide-react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { ArticleCoverage } from '../components/sections/news/ArticleCoverage'
 import { ArticleHero } from '../components/sections/news/ArticleHero'
 import { ArticleSections } from '../components/sections/news/ArticleSections'
 import { ScrollReveal } from '../components/ui/ScrollReveal'
 import { getArticle } from '../data/articles'
-import { usePageDescription } from '../lib/usePageDescription'
+import { NotFound } from './NotFound'
 import '../styles/news.css'
 
 export function Article() {
   const { slug } = useParams()
   const article = getArticle(slug)
-  usePageDescription(article?.seoDescription ?? '')
 
-  if (!article) return <Navigate replace to="/actualites" />
+  if (!article) return <NotFound />
 
   return (
     <article aria-labelledby="article-title" className="article-page">
-      <title>{`${article.title} — RACINE`}</title>
       <ArticleHero article={article} />
 
       <div className="article-intro">

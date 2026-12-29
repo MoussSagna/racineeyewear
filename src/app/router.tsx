@@ -7,6 +7,7 @@ import { Collection } from '../pages/Collection'
 import { Contact } from '../pages/Contact'
 import { Home } from '../pages/Home'
 import { LegalNotice } from '../pages/LegalNotice'
+import { NotFound } from '../pages/NotFound'
 import { PrivacyPolicy } from '../pages/PrivacyPolicy'
 
 export const routes: RouteObject[] = [
@@ -21,6 +22,7 @@ export const routes: RouteObject[] = [
       { path: '/contact', element: <Contact /> },
       { path: '/mentions-legales', element: <LegalNotice /> },
       { path: '/politique-de-confidentialite', element: <PrivacyPolicy /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ]

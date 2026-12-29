@@ -93,6 +93,11 @@ export type Article = {
   subtitle?: string
   excerpt: string
   seoDescription: string
+  /**
+   * Aperçu du lien partagé (WhatsApp, LinkedIn…) : image 1200 × 630 placée dans
+   * `public/partage`. Par défaut, l'image de l'accueil.
+   */
+  shareImage?: string
   /** Image de couverture : en tête d'article, sauf si une vidéo en tient lieu. */
   image: ArticleImage
   intro: string
@@ -119,6 +124,7 @@ const allArticles: Article[] = [
     // Titre fourni par Carine. Titre, date et auteur de l'article vérifiés sur
     // tl7.fr. Pas de résumé du reportage : l'introduction s'en tient au fait.
     slug: 'racine-sur-tl7',
+    shareImage: '/partage/racine-sur-tl7.jpg',
     category: 'television',
     date: '2026-10-30',
     dateLabel: '30 octobre 2026',
@@ -183,6 +189,7 @@ const allArticles: Article[] = [
   {
     // Texte fourni par Carine, repris tel quel. Épisode vérifié sur ici.fr.
     slug: 'racine-sur-ici-saint-etienne-loire',
+    shareImage: '/partage/racine-sur-ici-saint-etienne-loire.jpg',
     category: 'radio',
     date: '2026-10-15',
     dateLabel: '15 octobre 2026',
@@ -231,6 +238,7 @@ const allArticles: Article[] = [
   {
     // Contenu repris de la coupure de presse `assets/article.jpeg`.
     slug: 'carine-beyssac-lance-racine',
+    shareImage: '/partage/carine-beyssac-lance-racine.jpg',
     category: 'presse',
     // Jour de parution inconnu : le mois seul.
     date: '2026-10',
@@ -304,6 +312,7 @@ const allArticles: Article[] = [
   {
     // Texte fourni par Carine, repris tel quel. Pas de date connue.
     slug: 'racine-se-raconte',
+    shareImage: '/partage/racine-se-raconte.jpg',
     category: 'interview',
     title: 'RACINE se raconte.',
     excerpt:

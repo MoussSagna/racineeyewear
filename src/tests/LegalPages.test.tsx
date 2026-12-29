@@ -268,7 +268,8 @@ describe('Accès aux pages légales', () => {
   })
 
   it('n’expose ni route ni lien Cookies', () => {
-    expect(matchRoutes(routes, '/cookies')).toBeNull()
+    // Seule la page 404 répond.
+    expect(matchRoutes(routes, '/cookies')?.at(-1)?.route.path).toBe('*')
     expect(matchRoutes(routes, '/mentions-legales')).not.toBeNull()
     expect(matchRoutes(routes, '/politique-de-confidentialite')).not.toBeNull()
 
