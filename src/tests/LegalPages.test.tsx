@@ -49,19 +49,17 @@ describe('Mentions légales', () => {
     ])
   })
 
-  it('laisse en attente explicite les informations que le projet ne fournit pas', () => {
+  it('donne les coordonnées de l’hébergeur', () => {
     renderRoute('/mentions-legales')
 
-    const publisher = getSection('Éditeur du site')
-    for (const todo of [
-      '[À COMPLÉTER — numéro de TVA, si applicable]',
-      '[À COMPLÉTER — numéro de téléphone]',
-    ]) {
-      expect(within(publisher).getByText(todo)).toBeInTheDocument()
-    }
+    const hosting = getSection('Hébergement')
+    expect(hosting).toHaveTextContent('Vercel Inc.')
+    expect(hosting).toHaveTextContent(
+      '440 N Barranca Ave #4133Covina, CA 91723États-Unis',
+    )
     expect(
-      within(getSection('Hébergement')).getByText('[À COMPLÉTER — hébergeur]'),
-    ).toBeInTheDocument()
+      within(hosting).getByRole('link', { name: '+1 559 288 7060' }),
+    ).toHaveAttribute('href', 'tel:+15592887060')
   })
 
   it('identifie l’éditeur du site', () => {
@@ -74,6 +72,7 @@ describe('Mentions légales', () => {
       '500 €',
       '99461164800019',
       'Saint-Etienne',
+      'FR11994611648',
       'Carine BEYSSAC',
       'www.racineeyewear.fr',
     ]) {
@@ -82,6 +81,9 @@ describe('Mentions légales', () => {
     expect(publisher).toHaveTextContent(
       '8 rue de la Sablière42380 Saint-Bonnet-le-ChâteauFrance',
     )
+    expect(
+      within(publisher).getByRole('link', { name: '07 77 79 61 94' }),
+    ).toHaveAttribute('href', 'tel:+33777796194')
   })
 
   it('crédite les photographes et vidéastes', () => {
@@ -174,27 +176,22 @@ describe('Politique de confidentialité', () => {
     )
   })
 
-  it('ne tranche pas ce qui reste à décider', () => {
+  it('précise responsable, base légale, hébergeur, conservation et date', () => {
     renderRoute('/politique-de-confidentialite')
 
-    expect(
-      within(getSection('Base légale')).getByText(
-        '[À VALIDER — base légale du traitement des emails reçus]',
-      ),
-    ).toBeInTheDocument()
-    expect(
-      within(getSection('Durée de conservation')).getByText(
-        '[À VALIDER — durée de conservation des emails reçus]',
-      ),
-    ).toBeInTheDocument()
-    expect(
-      within(getSection('Responsable du traitement')).getByText(
-        '[À COMPLÉTER — raison sociale du responsable du traitement]',
-      ),
-    ).toBeInTheDocument()
+    expect(getSection('Responsable du traitement')).toHaveTextContent(
+      /RACINE.*8 rue de la Sablière42380 Saint-Bonnet-le-ChâteauFrance/,
+    )
+    expect(getSection('Base légale')).toHaveTextContent(/intérêt légitime/)
     const recipients = getSection('Destinataires')
-    expect(recipients).toHaveTextContent('[À COMPLÉTER — hébergeur]')
+    expect(recipients).toHaveTextContent(/Vercel Inc\..*États-Unis/)
     expect(within(recipients).queryAllByRole('link')).toHaveLength(0)
+    expect(getSection('Durée de conservation')).toHaveTextContent(
+      /trois ans au maximum à compter de votre dernier message/,
+    )
+    expect(getSection('Mise à jour')).toHaveTextContent(
+      'Dernière mise à jour : 29 décembre 2026',
+    )
   })
 
   it('présente les six droits et l’adresse pour les exercer', () => {
@@ -244,6 +241,14 @@ describe('Politique de confidentialité', () => {
 })
 
 describe('Accès aux pages légales', () => {
+  it.each(['/mentions-legales', '/politique-de-confidentialite'])(
+    'n’affiche plus de mention en attente sur %s',
+    (path) => {
+      const { container } = renderRoute(path)
+      expect(container).not.toHaveTextContent(/À COMPLÉTER|À VALIDER/)
+    },
+  )
+
   it.each([
     ['Mentions légales', '/mentions-legales', /mentions\s*légales/i],
     [
