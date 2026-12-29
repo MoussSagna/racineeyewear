@@ -24,8 +24,16 @@ npm run dev
 - `/` : Accueil
 - `/la-marque` : La marque
 - `/collection` : Collection
+- `/actualites`, `/actualites/<slug>` : Actualités et articles
 - `/contact` : Contact
 - `/mentions-legales`, `/politique-de-confidentialite` : pages légales
+
+## Référencement
+
+Titres, descriptions et images de partage sont dans `src/data/seo.ts` (une
+nouvelle page s'y ajoute ; les articles y sont repris automatiquement). Au
+build, `vite/seo-pages.ts` en tire un fichier HTML par page, `404.html`,
+`sitemap.xml` et `robots.txt`.
 
 ## Contact
 

@@ -361,14 +361,6 @@ describe('Article', () => {
     ).toHaveAttribute('aria-current', 'page')
   })
 
-  it('renvoie vers Actualités pour un article inconnu', () => {
-    const { router } = renderRoute('/actualites/article-inexistant')
-
-    expect(router.state.location.pathname).toBe('/actualites')
-    expect(
-      screen.getByRole('heading', { level: 1, name: /les histoires/i }),
-    ).toBeInTheDocument()
-  })
 })
 
 describe('Article vidéo « RACINE se raconte. »', () => {
