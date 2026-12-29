@@ -26,8 +26,6 @@ export function LegalPage({
 
   return (
     <article className="legal-page">
-      <title>{`${titleLines.join(' ')} — RACINE EYEWEAR`}</title>
-
       <div className="legal-hero">
         <motion.p
           animate={{ opacity: 1, y: 0 }}

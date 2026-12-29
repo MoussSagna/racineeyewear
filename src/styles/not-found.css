@@ -1,0 +1,42 @@
+.not-found {
+  display: flex;
+  min-height: 70svh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(72px, 9vw, 144px) var(--gutter);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.not-found__label {
+  color: var(--color-brown);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.not-found__title {
+  margin-block: 24px 28px;
+  color: var(--color-primary);
+  font-family: var(--font-editorial);
+  font-size: clamp(44px, 9vw, 128px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.not-found__text {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 36px;
+  gap: 20px 32px;
+}

@@ -2,6 +2,21 @@
 
 export const contactEmail = 'hello@racineeyewear.com'
 
+/** Éditeur du site : informations communiquées par la marque. */
+export const publisher = {
+  name: 'RACINE',
+  address: ['8 rue de la Sablière', '42380 Saint-Bonnet-le-Château', 'France'],
+  vatNumber: 'FR11994611648',
+  phone: { label: '07 77 79 61 94', href: 'tel:+33777796194' },
+} as const
+
+/** Hébergeur : coordonnées publiées sur vercel.com/legal/dmca-policy. */
+export const host = {
+  name: 'Vercel Inc.',
+  address: ['440 N Barranca Ave #4133', 'Covina, CA 91723', 'États-Unis'],
+  phone: { label: '+1 559 288 7060', href: 'tel:+15592887060' },
+} as const
+
 export type SocialId = 'instagram' | 'tiktok' | 'facebook' | 'linkedin'
 
 export type SocialLink = {

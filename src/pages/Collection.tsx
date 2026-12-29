@@ -11,7 +11,6 @@ import '../styles/collection.css'
 export function Collection() {
   return (
     <div className="collection-page">
-      <title>Collection — RACINE EYEWEAR</title>
       <CollectionHero />
       <CollectionManifesto />
       <CollectionChapter />

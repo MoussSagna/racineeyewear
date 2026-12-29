@@ -7,7 +7,6 @@ import '../styles/contact.css'
 export function Contact() {
   return (
     <div className="contact-page">
-      <title>Contact — RACINE EYEWEAR</title>
       <ContactHero />
       <ContactEmail />
       <ContactSocials />

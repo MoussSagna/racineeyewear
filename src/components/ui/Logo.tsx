@@ -1,4 +1,4 @@
-import racineLogo from '../../assets/images/logo/logo.png'
+import racineLogo from '../../assets/images/logo/logo-site.webp'
 import { cn } from '../../lib/utils'
 
 type LogoProps = {
@@ -7,8 +7,8 @@ type LogoProps = {
 }
 
 /**
- * Logo officiel RACINE. Le fichier source contient de larges marges
- * transparentes : `.logo` le recadre en CSS sur le tracé visible.
+ * Logo officiel RACINE : `logo.png` recadré sur le tracé visible, sans ses
+ * larges marges transparentes, et compressé sans perte.
  */
 export function Logo({ alt = 'RACINE', className }: LogoProps) {
   return (
