@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 import { LegalPage, LegalSection } from '../components/sections/legal/LegalPage'
-import { LegalTodo } from '../components/sections/legal/LegalTodo'
-import { contactEmail, mediaCredits } from '../data/contact'
+import { LegalAddress } from '../components/sections/legal/LegalAddress'
+import { contactEmail, host, mediaCredits, publisher } from '../data/contact'
 
 /**
  * Mentions légales. L'identité de l'éditeur est celle communiquée par la
- * marque ; chaque `LegalTodo` restant est à remplacer par la donnée réelle
- * avant la mise en production.
+ * marque.
  */
 export function LegalNotice() {
   return (
@@ -24,7 +23,7 @@ export function LegalNotice() {
         <dl className="legal-list">
           <div>
             <dt>Raison sociale</dt>
-            <dd>RACINE</dd>
+            <dd>{publisher.name}</dd>
           </div>
           <div>
             <dt>Forme juridique</dt>
@@ -37,11 +36,7 @@ export function LegalNotice() {
           <div>
             <dt>Siège social</dt>
             <dd>
-              8 rue de la Sablière
-              <br />
-              42380 Saint-Bonnet-le-Château
-              <br />
-              France
+              <LegalAddress lines={publisher.address} />
             </dd>
           </div>
           <div>
@@ -54,14 +49,12 @@ export function LegalNotice() {
           </div>
           <div>
             <dt>TVA intracommunautaire</dt>
-            <dd>
-              <LegalTodo>numéro de TVA, si applicable</LegalTodo>
-            </dd>
+            <dd>{publisher.vatNumber}</dd>
           </div>
           <div>
             <dt>Téléphone</dt>
             <dd>
-              <LegalTodo>numéro de téléphone</LegalTodo>
+              <a href={publisher.phone.href}>{publisher.phone.label}</a>
             </dd>
           </div>
           <div>
@@ -92,20 +85,18 @@ export function LegalNotice() {
         <dl className="legal-list">
           <div>
             <dt>Hébergeur</dt>
-            <dd>
-              <LegalTodo>hébergeur</LegalTodo>
-            </dd>
+            <dd>{host.name}</dd>
           </div>
           <div>
             <dt>Adresse</dt>
             <dd>
-              <LegalTodo>adresse de l’hébergeur</LegalTodo>
+              <LegalAddress lines={host.address} />
             </dd>
           </div>
           <div>
             <dt>Téléphone</dt>
             <dd>
-              <LegalTodo>téléphone de l’hébergeur</LegalTodo>
+              <a href={host.phone.href}>{host.phone.label}</a>
             </dd>
           </div>
         </dl>

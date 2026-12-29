@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { LegalPage, LegalSection } from '../components/sections/legal/LegalPage'
-import { LegalTodo } from '../components/sections/legal/LegalTodo'
-import { contactEmail } from '../data/contact'
+import { LegalAddress } from '../components/sections/legal/LegalAddress'
+import { contactEmail, host, publisher } from '../data/contact'
 
 /**
  * Politique de confidentialité, alignée sur l'état réel du site : aucun
  * formulaire, aucun cookie, aucune mesure d'audience, aucune publicité. Le
- * contact passe uniquement par un lien `mailto:`. Les `LegalTodo` sont des
- * décisions de la marque, à prendre avant la mise en production.
+ * contact passe uniquement par un lien `mailto:`. Mettre à jour la date en bas de
+ * page à chaque modification du texte.
  */
 export function PrivacyPolicy() {
   return (
@@ -37,14 +37,12 @@ export function PrivacyPolicy() {
         <dl className="legal-list">
           <div>
             <dt>Responsable</dt>
-            <dd>
-              <LegalTodo>raison sociale du responsable du traitement</LegalTodo>
-            </dd>
+            <dd>{publisher.name}</dd>
           </div>
           <div>
             <dt>Adresse</dt>
             <dd>
-              <LegalTodo>adresse du responsable du traitement</LegalTodo>
+              <LegalAddress lines={publisher.address} />
             </dd>
           </div>
           <div>
@@ -91,9 +89,13 @@ export function PrivacyPolicy() {
 
       <LegalSection id="privacy-legal-basis" title="Base légale">
         <p>
-          <LegalTodo kind="validate">
-            base légale du traitement des emails reçus
-          </LegalTodo>
+          Le traitement des emails reçus repose sur l’intérêt légitime de RACINE
+          à répondre aux personnes qui lui écrivent (article 6.1.f du RGPD).
+        </p>
+        <p>
+          Lorsque votre demande prépare un contrat, par exemple une
+          collaboration, il repose sur les mesures précontractuelles prises à
+          votre demande (article 6.1.b du RGPD).
         </p>
       </LegalSection>
 
@@ -105,16 +107,15 @@ export function PrivacyPolicy() {
         <dl className="legal-list">
           <div>
             <dt>Hébergement du site</dt>
-            <dd>
-              <LegalTodo>hébergeur</LegalTodo>
-            </dd>
+            <dd>{host.name}</dd>
           </div>
           <div>
             <dt>Transferts hors Union européenne</dt>
             <dd>
-              <LegalTodo kind="validate">
-                transferts hors Union européenne selon l’hébergeur retenu
-              </LegalTodo>
+              Vercel Inc. est établie aux États-Unis. Pour afficher le site,
+              elle traite des données techniques de connexion, dont votre
+              adresse IP. Elle est certifiée au titre du cadre de protection des
+              données UE–États-Unis (Data Privacy Framework).
             </dd>
           </div>
         </dl>
@@ -122,9 +123,9 @@ export function PrivacyPolicy() {
 
       <LegalSection id="privacy-retention" title="Durée de conservation">
         <p>
-          <LegalTodo kind="validate">
-            durée de conservation des emails reçus
-          </LegalTodo>
+          Les emails reçus sont conservés pendant trois ans au maximum à compter
+          de votre dernier message, puis supprimés. Vous pouvez demander leur
+          suppression plus tôt.
         </p>
       </LegalSection>
 
@@ -191,9 +192,7 @@ export function PrivacyPolicy() {
           figurent dans les <Link to="/mentions-legales">Mentions légales</Link>
           .
         </p>
-        <p>
-          Dernière mise à jour : <LegalTodo>date de publication</LegalTodo>
-        </p>
+        <p>Dernière mise à jour : 29 décembre 2026</p>
       </LegalSection>
     </LegalPage>
   )
